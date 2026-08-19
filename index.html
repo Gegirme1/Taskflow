@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1>TaskFlow</h1>
+      <p class="app__subtitle">Организуй свой день</p>
+    </header>
+
+    <form id="task-form" class="task-form">
+      <input
+        type="text"
+        id="task-input"
+        class="task-form__input"
+        placeholder="Что нужно сделать?"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="task-form__btn">Добавить</button>
+    </form>
+
+    <div class="filters" id="filters">
+      <button class="filters__btn filters__btn--active" data-filter="all">Все</button>
+      <button class="filters__btn" data-filter="active">Активные</button>
+      <button class="filters__btn" data-filter="completed">Выполненные</button>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p class="empty-state__icon">📝</p>
+      <p class="empty-state__text">Задач пока нет — добавь первую!</p>
+    </div>
+
+    <footer class="app__footer">
+      <span id="task-count">0 задач</span>
+      <button id="clear-completed" class="clear-btn">Очистить выполненные</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
